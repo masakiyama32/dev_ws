@@ -1,0 +1,15 @@
+# ROS 2 Build folders
+build/
+install/
+log/
+
+# Python compiled files
+__pycache__/
+*.pyc
+
+# IDE settings
+.vscode/
+.idea/
+
+# OS generated files
+.DS_Store

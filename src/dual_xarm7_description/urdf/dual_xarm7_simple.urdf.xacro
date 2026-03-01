@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot xmlns:xacro="http://ros.org/wiki/xacro" name="dual_xarm7">
+
+  <xacro:include filename="$(find xarm_description)/urdf/xarm7/xarm7.urdf.xacro" />
+  <xacro:include filename="$(find xarm_description)/urdf/gripper/xarm_gripper.urdf.xacro" />
+  <xacro:include filename="$(find xarm_description)/urdf/gripper/bio_gripper.urdf.xacro" />
+
+  <xacro:property name="use_xacro_load_yaml" value="false" />
+
+  <link name="world" />
+
+  <xacro:xarm7_urdf prefix="L_" />
+  <joint name="L_base_joint" type="fixed">
+    <parent link="world" />
+    <child link="L_link_base" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+
+  <xacro:xarm_gripper_urdf prefix="L_" attach_to="L_link7" />
+
+
+  <xacro:xarm7_urdf prefix="R_" />
+  <joint name="R_base_joint" type="fixed">
+    <parent link="world" />
+    <child link="R_link_base" />
+    <origin xyz="0 0.8 0" rpy="0 0 0" />
+  </joint>
+
+  <xacro:bio_gripper_urdf prefix="R_" attach_to="R_link7" />
+
+</robot>

@@ -1,0 +1,57 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <!-- パッケージ基本情報 -->
+  <name>xarm7_practice</name>
+  <version>0.1.0</version>
+  <description>xArm7 practice package for learning MoveIt2 motion planning and dual-arm control preparation</description>
+  
+  <!-- メンテナー情報（あなたの情報に変更してください） -->
+  <maintainer email="masaki@todo.todo">masaki</maintainer>
+  
+  <!-- ライセンス -->
+  <license>BSD-3-Clause</license>
+  
+  <!-- 著者情報（オプション） -->
+  <!-- <author email="your_email@example.com">Your Name</author> -->
+
+  <!-- ビルドツール依存 -->
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <!-- ========================================
+       実行時・ビルド時の両方で必要な依存関係
+       ======================================== -->
+  
+  <!-- ROS2基本 -->
+  <depend>rclcpp</depend>
+  
+  <!-- MoveIt2関連 -->
+  <depend>moveit_ros_planning_interface</depend>
+  <depend>moveit_visual_tools</depend>
+  <depend>moveit_core</depend>
+  <depend>moveit_ros_planning</depend>
+  <depend>moveit_msgs</depend>
+  
+  <!-- メッセージ型 -->
+  <depend>geometry_msgs</depend>
+  <depend>shape_msgs</depend>
+  
+  <!-- xArm関連 -->
+  <depend>xarm_moveit_config</depend>
+  
+  <!-- 実行時のみ必要な依存関係（オプション） -->
+  <exec_depend>xarm_description</exec_depend>
+
+  <!-- ========================================
+       テスト用依存関係
+       ======================================== -->
+  <test_depend>ament_lint_auto</test_depend>
+  <test_depend>ament_lint_common</test_depend>
+
+  <!-- ========================================
+       エクスポート設定
+       ======================================== -->
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

@@ -1,0 +1,40 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot xmlns:xacro="http://ros.org/wiki/xacro" name="dual_xarm7">
+  
+  <xacro:arg name="robot_ip_1" default=""/>
+  <xacro:arg name="robot_ip_2" default=""/>
+
+  <xacro:arg name="ros2_control_plugin" default="uf_robot_hardware/UFRobotSystemHardware"/>
+  
+  <xacro:include filename="$(find xarm_description)/urdf/xarm_device_macro.xacro" />
+
+  <xacro:xarm_device 
+    prefix="L_"
+    robot_type="xarm" 
+    dof="7" 
+    robot_ip="$(arg robot_ip_1)"
+    add_gripper="true" 
+    add_bio_gripper="false" 
+    attach_to="world" 
+    attach_xyz="0 0 0" 
+    attach_rpy="0 0 0" 
+    ros2_control_plugin="$(arg ros2_control_plugin)"
+    hw_ns="xarm"
+  />
+
+  <xacro:xarm_device 
+    prefix="R_"
+    robot_type="xarm" 
+    dof="7" 
+    robot_ip="$(arg robot_ip_2)"
+    add_gripper="false" 
+    add_bio_gripper="true" 
+    attach_to="world" 
+    attach_xyz="0 0.8 0" 
+    attach_rpy="0 0 0" 
+    create_attach_link="false" 
+    ros2_control_plugin="$(arg ros2_control_plugin)"
+    hw_ns="xarm"
+  />
+
+</robot>
